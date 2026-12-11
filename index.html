@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Split Decision: your MCSR Ranked season, told as a story, plus a Higher or Lower guessing game built on real ranked data.">
+  <title>Split Decision | MCSR Ranked Wrapped &amp; Guessing Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ws3.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="#home">Split<span>Decision</span></a>
+  </header>
+
+  <main>
+    <section id="home" class="screen is-active" aria-labelledby="home-title">
+      <h1 id="home-title" class="title">
+        <span class="title-top">Split</span>
+        <span class="title-bottom">Decision</span>
+      </h1>
+      <p class="tagline">Your ranked season, told like a story. Or test how well you really know the ladder.</p>
+
+      <div class="doors">
+        <a class="door door--nether" href="#wrapped" data-door>
+          <div class="portal" aria-hidden="true">
+            <div class="portal-inner"></div>
+          </div>
+          <div class="door-text">
+            <h2>Your Season</h2>
+            <p>Enter a username and step through your year in ranked: splits, rivals, and your best run.</p>
+            <span class="door-cta">Enter portal &rarr;</span>
+          </div>
+        </a>
+
+        <a class="door door--end" href="#play" data-door>
+          <div class="portal" aria-hidden="true">
+            <div class="portal-inner"></div>
+          </div>
+          <div class="door-text">
+            <h2>Play</h2>
+            <p>Higher or Lower: two runners, one guess. Whose elo is higher? Keep the streak alive.</p>
+            <span class="door-cta">Enter portal &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="wrapped" class="screen" aria-labelledby="wrapped-title" hidden>
+      <a class="back" href="#home">&larr; Back to spawn</a>
+      <h2 id="wrapped-title" class="screen-title">Your Season</h2>
+      <p class="placeholder">Wrapped goes here.</p>
+    </section>
+
+    <section id="play" class="screen" aria-labelledby="play-title" hidden>
+      <a class="back" href="#home">&larr; Back to spawn</a>
+      <h2 id="play-title" class="screen-title">Higher or Lower</h2>
+      <p class="placeholder">The game goes here.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data from the <a href="https://docs.mcsrranked.com/" target="_blank" rel="noopener">MCSR Ranked API</a>. Fan project, not affiliated with MCSR Ranked or Mojang.</p>
+  </footer>
+
+  <script src="ws3.js"></script>
+</body>
+</html>

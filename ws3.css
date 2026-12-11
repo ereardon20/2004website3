@@ -1,0 +1,261 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    --text: #ecebf5;
+    --muted: #a9a6c4;
+
+    --pixel: "Press Start 2P", monospace;
+    --body: "VT323", monospace;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #2a1f16;
+    background-color: #1a120c;
+    background-image:
+        radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.9) 100%),
+        url('dirt.png');
+    background-size: auto, 128px 128px;
+    background-attachment: fixed;
+    image-rendering: pixelated;
+    color: #ecebf5;
+    font-family: "VT323", monospace;
+    font-size: 1.4rem;
+    line-height: 1.35;
+}
+
+.site-header {
+    padding: 1rem 1.5rem;
+}
+
+.logo {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.75rem;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+}
+
+.logo span {
+    color: #5fae3c;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+}
+
+.title {
+    font-family: "Press Start 2P", monospace;
+    text-align: center;
+    line-height: 1.1;
+    margin-top: 1.5rem;
+}
+
+.title-top,
+.title-bottom {
+    display: block;
+    font-size: clamp(2rem, 8vw, 4.5rem);
+}
+
+.title-top {
+    color: #5fae3c;
+    text-shadow: 0 6px 0, 0 10px 0 #7a5434;;
+}
+
+.title-bottom {
+    color: #ecebf5;
+    text-shadow: 0 6px 0 #4a4466, 0 10px 0 #00000066;
+}
+
+.tagline {
+    max-width: 34ch;
+    margin: 1.75rem auto 2.5rem;
+    text-align: center;
+    color: #a9a6c4;
+    font-size: 1.5rem;
+}
+
+.doors {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.door {
+    flex: 1 1 0;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    background: rgba(0, 0, 0, 0.5);
+    border: 3px solid #ffffff14;
+    padding: 1.25rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.door:hover {
+    transform: translateY(-6px);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.door--nether:hover {
+    border-color: #c86bff;
+}
+
+.door--end:hover {
+    border-color: #3fe0c5;
+}
+
+.portal {
+    aspect-ratio: 4 / 3;
+    padding: 14px;
+    margin-bottom: 1.25rem;
+    image-rendering: pixelated;
+}
+
+.portal-inner {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.door--nether .portal {
+    background-image: url('obby.png');
+    background-size: contain;
+}
+
+.door--nether .portal-inner {
+    background-image: url('portaltexture.gif');
+    background-size: cover;
+}
+
+.door--end .portal {
+    background-image: url('endstone.jpg');
+    background-size: contain;
+}
+
+.door--end .portal-inner {
+    background-image: url('endportal.gif');
+    background-size: cover;
+}
+
+.door-text h2 {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.door-text p {
+    color: #a9a6c4;
+    max-width: 36ch;
+}
+
+.door-cta {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.65rem;
+}
+
+.door--nether .door-cta {
+    color: #c86bff;
+}
+
+.door--end .door-cta {
+    color: #3fe0c5;
+}
+
+.door.is-entering .portal-inner {
+    animation-duration: 0.6s;
+    filter: brightness(1.6);
+}
+
+.door.is-entering {
+    transform: scale(1.03);
+}
+
+.back {
+    display: inline-block;
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.65rem;
+    text-decoration: none;
+    color: #a9a6c4;
+    margin-bottom: 1.5rem;
+}
+
+.back:hover {
+    color: #ecebf5;
+}
+
+.screen-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.placeholder {
+    color: #a9a6c4;
+}
+
+.site-footer {
+    padding: 1.5rem;
+    text-align: center;
+    color: #a9a6c4;
+    font-size: 1.15rem;
+    border-top: 3px solid #ffffff0d;
+}
+
+@media (max-width: 700px) {
+    body {
+        font-size: 1.3rem;
+    }
+
+    .doors {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .door {
+        width: 100%;
+    }
+
+    .tagline {
+        margin-bottom: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
