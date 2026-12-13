@@ -84,7 +84,8 @@ main {
 
 .title-top {
     color: #5fae3c;
-    text-shadow: 0 6px 0, 0 10px 0 #7a5434;;
+    text-shadow: 0 6px 0, 0 10px 0 #7a5434;
+    ;
 }
 
 .title-bottom {
@@ -228,6 +229,58 @@ main {
     color: #a9a6c4;
     font-size: 1.15rem;
     border-top: 3px solid #ffffff0d;
+}
+
+.slide {
+    background: rgba(0, 0, 0, 0.25);
+    border: 3px solid #000;
+    margin: 3rem auto 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    width: min(440px, 90vw);
+    aspect-ratio: 3 / 4;
+    margin: 2rem auto 0;
+}
+
+.slide-kicker {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.75rem;
+    color: #a9a6c4;
+    margin-bottom: 1rem;
+    justify-content: center;
+}
+
+.slide-big {
+    font-family: "Press Start 2P", monospace;
+    font-size: 45px;
+    color: #5fae3c;
+    text-shadow: 0 6px 0 #7a5434;
+    margin-bottom: 1rem;
+}
+
+.slide-caption {
+    color: #ecebf5;
+    font-size: 2rem;
+}
+
+.slide-img {
+    height: 300px;
+    width: auto;
+    margin-bottom: 1.5rem;
+    image-rendering: pixelated;
+}
+
+.story-controls{
+    margin: 1rem auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 2rem;
 }
 
 @media (max-width: 700px) {
