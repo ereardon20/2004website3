@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Split Decision: your MCSR Ranked season, told as a story, plus a Higher or Lower guessing game built on real ranked data.">
+  <meta name="description"
+    content="Split Decision: your MCSR Ranked season, told as a story, plus a Higher or Lower guessing game built on real ranked data.">
   <title>Split Decision | MCSR Ranked Wrapped &amp; Guessing Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="ws3.css">
 </head>
+
 <body>
   <div class="sky" aria-hidden="true"></div>
 
@@ -51,9 +54,22 @@
     </section>
 
     <section id="wrapped" class="screen" aria-labelledby="wrapped-title" hidden>
-      <a class="back" href="#home">&larr; Back to spawn</a>
-      <h2 id="wrapped-title" class="screen-title">Your Season</h2>
-      <p class="placeholder">Wrapped goes here.</p>
+      <form id="wrapped-form" class="wrapped-form">
+        <label for="wrapped-name">Minecraft username</label>
+        <input id="wrapped-name" type="text" required autocomplete="off" placeholder="e.g. Feinberg">
+        <button type="submit">Load my season</button>
+      </form>
+
+      <p id="wrapped-status" class="status" role="status"></p>
+
+      <div id="wrapped-story" class="story" hidden>
+        <div id="slide" class="slide"></div>
+        <div class="story-controls">
+          <button id="prev-slide" type="button">&larr; Back</button>
+          <span id="slide-count"></span>
+          <button id="next-slide" type="button">Next &rarr;</button>
+        </div>
+      </div>
     </section>
 
     <section id="play" class="screen" aria-labelledby="play-title" hidden>
@@ -64,9 +80,12 @@
   </main>
 
   <footer class="site-footer">
-    <p>Data from the <a href="https://docs.mcsrranked.com/" target="_blank" rel="noopener">MCSR Ranked API</a>. Fan project, not affiliated with MCSR Ranked or Mojang.</p>
+    <p>Data from the <a href="https://docs.mcsrranked.com/" target="_blank" rel="noopener">MCSR Ranked API</a>. Player
+      skins from the <a href="https://crafthead.net/">Crafthead API</a>. Fan
+      project, not affiliated with MCSR Ranked or Mojang.</p>
   </footer>
 
   <script src="ws3.js"></script>
 </body>
+
 </html>
