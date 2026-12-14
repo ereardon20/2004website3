@@ -122,6 +122,7 @@ main {
 .door:hover {
     transform: translateY(-6px);
     background: rgba(0, 0, 0, 0.5);
+    cursor: pointer;
 }
 
 .door--nether:hover {
@@ -211,6 +212,7 @@ main {
 
 .back:hover {
     color: #ecebf5;
+    cursor: pointer;
 }
 
 .screen-title {
@@ -226,15 +228,156 @@ main {
 .site-footer {
     padding: 1.5rem;
     text-align: center;
-    color: #a9a6c4;
+    color: #C5B5D8;
     font-size: 1.15rem;
     border-top: 3px solid #ffffff0d;
 }
 
-.slide {
-    background: rgba(0, 0, 0, 0.25);
+.wrapped-layout {
+    display: grid;
+    grid-template-columns: 380px auto;
+    justify-content: center;
+    gap: 2rem;
+    align-items: stretch;
+    margin-top: 1.5rem;
+}
+
+.wrapped-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.5);
     border: 3px solid #000;
-    margin: 3rem auto 0;
+    box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.12),
+        inset -3px -3px 0 rgba(0, 0, 0, 0.5);
+    justify-content: center;
+}
+
+.panel-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.1rem;
+    color: #C5B5D8;
+    margin-bottom: 1rem;
+}
+
+.panel-intro {
+    color: #a9a6c4;
+    max-width: 36ch;
+    margin-bottom: 1.5rem;
+}
+
+.wrapped-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.wrapped-form label {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #79A957;
+}
+
+.wrapped-form input {
+    font-family: inherit;
+    font-size: 1.4rem;
+    padding: 0.6rem 0.75rem;
+    color: #fff;
+    background: #111;
+    border: 2px solid #333;
+}
+
+.wrapped-form input:focus {
+    outline: none;
+    border-color: #79A957;
+}
+
+.panel-extra {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-label {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.6rem;
+    color: #b5b5b5;
+    margin-bottom: 0.75rem;
+}
+
+.quick-picks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.quick-pick {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0.6rem;
+    font-family: inherit;
+    font-size: 1.3rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: left;
+}
+
+.quick-pick:hover {
+    border-color: #79A957;
+    cursor: pointer;
+}
+
+.quick-pick img {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+}
+
+.quick-elo {
+    margin-left: auto;
+    color: #79A957;
+}
+
+.season-info {
+    margin-top: 1rem;
+    font-size: 1.15rem;
+    color: #b5b5b5;
+}
+
+.load-button {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.7rem;
+    padding: 0.9rem;
+    color: #1a2a10;
+    background: #79A957;
+    border: 3px solid #000;
+    box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.25),
+        inset -3px -3px 0 rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+.load-button:hover {
+    background: #7cbd5e;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .wrapped-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.slide {
+    background: rgba(0, 0, 0, 0.5);
+    border: 3px solid #000;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -243,23 +386,36 @@ main {
     padding: 2rem;
     width: min(440px, 90vw);
     aspect-ratio: 3 / 4;
-    margin: 2rem auto 0;
+    margin: 0 auto;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('portaltexture.gif');
+    background-size: cover;
+    background-position: center;
+    box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.12),
+        inset -3px -3px 0 rgba(0, 0, 0, 0.5);
 }
 
 .slide-kicker {
     font-family: "Press Start 2P", monospace;
-    font-size: 1.75rem;
     color: #a9a6c4;
     margin-bottom: 1rem;
     justify-content: center;
+    font-size: 0.8rem;
 }
 
 .slide-big {
     font-family: "Press Start 2P", monospace;
     font-size: 45px;
-    color: #5fae3c;
+    color: #79A957;
     text-shadow: 0 6px 0 #7a5434;
     margin-bottom: 1rem;
+}
+
+.slide-big--small {
+    font-size: 30px;
+    text-shadow: 0 4px 0 #7a5434;
 }
 
 .slide-caption {
@@ -274,13 +430,324 @@ main {
     image-rendering: pixelated;
 }
 
-.story-controls{
+.slide--intro {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('plains.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.slide--hours {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('time.jpeg');
+    background-size: cover;
+    background-position: center;
+}
+
+.slide--WL {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('mountain.avif');
+    background-size: cover;
+    background-position: center;
+}
+
+.slide--endportal {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('endfountain.jpeg');
+    background-size: cover;
+    background-position: center;
+}
+
+.slide--seed-village {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('village.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.slide--seed-shipwreck {
+    background: url('Shipwreck.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.slide--seed-buried_treasure {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('buriedtreasure.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.slide--seed-desert_temple {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('deserttemple.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.slide--seed-ruined_portal {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('ruinedportal.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.slide--streak {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('grindset.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.slide--ff {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('ff.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.story-controls {
     margin: 1rem auto 0;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 1.5rem;
     font-size: 2rem;
+}
+
+.story-controls button {
+    color: white;
+    outline: 1px solid black;
+    font-family: 'MinecraftiaRegular', monospace;
+    background-color: rgb(133, 128, 128);
+    text-shadow: 2px 2px 0 #3f3f3f;
+    font-size: 18px;
+    padding: 5px 10px;
+}
+
+.story-controls button:hover {
+    outline: 1.5px solid white;
+    cursor: pointer;
+}
+
+/*GAME STUFF STARTS HERE*/
+
+#play .back {
+    display: block;
+    width: fit-content;
+}
+
+#play .screen-title,
+.game-scores {
+    text-align: center;
+    font-size: 35px;
+}
+
+.rules {
+    max-width: 200px;
+    margin: 0 auto 1.25rem;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    border: 3px solid #000;
+}
+
+.rules[open]{
+    min-width: 550px;
+}
+
+.rules summary {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.65rem;
+    color: #b5b5b5;
+    cursor: pointer;
+    text-align: center;
+}
+
+.rules summary:hover {
+    color: #fff;
+    cursor: pointer;
+}
+
+.rules ul {
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+    color: #b5b5b5;
+    font-size: 1.2rem;
+}
+
+.rules li {
+    margin-bottom: 0.4rem;
+}
+
+.rules strong {
+    color: #79A957;
+    font-weight: normal;
+}
+
+.mode-picker {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    margin-top: 2rem;
+}
+
+.mode-picker button {
+    color: white;
+    outline: 1px solid black;
+    font-family: 'MinecraftiaRegular', monospace;
+    background-color: rgb(133, 128, 128);
+    text-shadow: 2px 2px 0 #3f3f3f;
+    font-size: 18px;
+    padding: 5px 10px;
+}
+
+.mode-picker button:hover {
+    outline: 1.5px solid white;
+    cursor: pointer;
+}
+
+.mode-picker button.is-selected {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+}
+
+.game-scores {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.7rem;
+    color: #b5b5b5;
+}
+
+.game {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.vs {
+    align-self: center;
+}
+
+.runner {
+    width: min(280px, 90vw);
+    padding: 1.5rem;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.75);
+    border: 3px solid #000;
+    box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.15),
+        inset -3px -3px 0 rgba(0, 0, 0, 0.5);
+    transition: border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.runner-skin {
+    height: 140px;
+    width: auto;
+    margin: 0 auto 1rem;
+    image-rendering: pixelated;
+}
+
+.runner-name {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+}
+
+.runner-elo {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.2rem;
+    color: #79A957;
+}
+
+.runner-hint {
+    white-space: pre-line;
+    color: #b5b5b5;
+}
+
+.vs {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.2rem;
+    color: #a9a6c4;
+}
+
+.guess-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.25rem;
+    margin-top: auto;
+}
+
+.guess-buttons button {
+    color: white;
+    outline: 1px solid black;
+    font-family: 'MinecraftiaRegular', monospace;
+    background-color: rgb(133, 128, 128);
+    text-shadow: 2px 2px 0 #3f3f3f;
+    font-size: 18px;
+    padding: 5px 10px;
+}
+
+.guess-buttons button:hover {
+    outline: 1.5px solid white;
+    cursor: pointer;
+}
+
+.runner.is-correct {
+    border-color: #5fae3c;
+}
+
+.runner.is-wrong {
+    border-color: #e04848;
+}
+
+.game-over {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.game-over-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(1.5rem, 6vw, 3rem);
+    color: #e04848;
+    margin-bottom: 1rem;
+}
+
+.game-over button{
+    color: white;
+    outline: 1px solid black;
+    font-family: 'MinecraftiaRegular', monospace;
+    background-color: rgb(133, 128, 128);
+    text-shadow: 2px 2px 0 #3f3f3f;
+    font-size: 18px;
+    padding: 5px 10px;
+    margin-top: 1rem;
+}
+
+.game-over button:hover {
+    outline: 1.5px solid white;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .game {
+        flex-direction: column;
+    }
 }
 
 @media (max-width: 700px) {
