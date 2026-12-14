@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fontlibrary.org/face/minecraftia" type="text/css">
   <link rel="stylesheet" href="ws3.css">
 </head>
 
@@ -26,7 +27,7 @@
         <span class="title-top">Split</span>
         <span class="title-bottom">Decision</span>
       </h1>
-      <p class="tagline">Your ranked season, told like a story. Or test how well you really know the ladder.</p>
+      <p class="tagline">Your ranked season, wrapped. Or, test how well you really know the elo ladder.</p>
 
       <div class="doors">
         <a class="door door--nether" href="#wrapped" data-door>
@@ -35,7 +36,7 @@
           </div>
           <div class="door-text">
             <h2>Your Season</h2>
-            <p>Enter a username and step through your year in ranked: splits, rivals, and your best run.</p>
+            <p>Enter a username and step through your year in ranked: times, wins, forfeits, and more.</p>
             <span class="door-cta">Enter portal &rarr;</span>
           </div>
         </a>
@@ -45,8 +46,8 @@
             <div class="portal-inner"></div>
           </div>
           <div class="door-text">
-            <h2>Play</h2>
-            <p>Higher or Lower: two runners, one guess. Whose elo is higher? Keep the streak alive.</p>
+            <h2>Higher or Lower</h2>
+            <p>Higher or Lower: two runners, one guess. Who has the higher elo? Keep the streak alive.</p>
             <span class="door-cta">Enter portal &rarr;</span>
           </div>
         </a>
@@ -54,20 +55,39 @@
     </section>
 
     <section id="wrapped" class="screen" aria-labelledby="wrapped-title" hidden>
-      <form id="wrapped-form" class="wrapped-form">
-        <label for="wrapped-name">Minecraft username</label>
-        <input id="wrapped-name" type="text" required autocomplete="off" placeholder="e.g. Feinberg">
-        <button type="submit">Load my season</button>
-      </form>
+      <a class="back" href="#home">&larr; Back to spawn</a>
 
-      <p id="wrapped-status" class="status" role="status"></p>
+      <div class="wrapped-layout">
+        <div class="wrapped-panel">
+          <h2 id="wrapped-title" class="screen-title">Your Season, Wrapped</h2>
+          <p class="panel-intro">Enter your Minecraft username to load your ranked season recap.</p>
 
-      <div id="wrapped-story" class="story" hidden>
-        <div id="slide" class="slide"></div>
-        <div class="story-controls">
-          <button id="prev-slide" type="button">&larr; Back</button>
-          <span id="slide-count"></span>
-          <button id="next-slide" type="button">Next &rarr;</button>
+          <form id="wrapped-form" class="wrapped-form">
+            <label for="wrapped-name">Minecraft username</label>
+            <input id="wrapped-name" type="text" required autocomplete="off" placeholder="Your username...">
+            <button type="submit" class="load-button">Load my season &rarr;</button>
+          </form>
+
+          <p id="wrapped-status" class="status" role="status"></p>
+          <div id="panel-extra" class="panel-extra">
+            <p class="panel-label">Try a top runner</p>
+            <ul id="quick-picks" class="quick-picks"></ul>
+            <p id="season-info" class="season-info"></p>
+          </div>
+        </div>
+
+        <div id="wrapped-empty" class="slide slide--empty">
+          <p class="slide-kicker">Your recap will appear here</p>
+          <p class="slide-caption">Enter a username to start.</p>
+        </div>
+
+        <div id="wrapped-story" class="story" hidden>
+          <div id="slide" class="slide"></div>
+          <div class="story-controls">
+            <button id="prev-slide" type="button">&larr; Back</button>
+            <span id="slide-count"></span>
+            <button id="next-slide" type="button">Next &rarr;</button>
+          </div>
         </div>
       </div>
     </section>
@@ -75,7 +95,55 @@
     <section id="play" class="screen" aria-labelledby="play-title" hidden>
       <a class="back" href="#home">&larr; Back to spawn</a>
       <h2 id="play-title" class="screen-title">Higher or Lower</h2>
-      <p class="placeholder">The game goes here.</p>
+
+      <details class="rules">
+        <summary>How to play</summary>
+        <ul>
+          <li>Two real MCSR Ranked players. You can see the left one's elo.</li>
+          <li>Guess if the right player's elo is higher or lower.</li>
+          <li>Use their best time and win rate as hints.</li>
+          <li>Guess correct and your streak goes up. Guess wrong and the run dies.</li>
+          <li><strong>Top 150</strong> is hard because everyone is close in elo. <strong>Everyone</strong> mixes in
+            players of all levels.</li>
+        </ul>
+      </details>
+
+      <div class="mode-picker">
+        <button type="button" data-mode="top">Top 150</button>
+        <button type="button" data-mode="everyone">Everyone</button>
+      </div>
+
+      <p class="game-scores">Current Streak: <span id="streak">0</span> · Best Streak: <span id="best">0</span></p>
+      <p id="game-status" class="status" role="status"></p>
+
+      <div id="game" class="game" hidden>
+        <article class="runner" id="runner-a">
+          <img class="runner-skin" src="" alt="">
+          <h3 class="runner-name"></h3>
+          <p class="runner-elo"></p>
+          <p class="runner-hint"></p>
+
+        </article>
+
+        <p class="vs">VS</p>
+
+        <article class="runner" id="runner-b">
+          <img class="runner-skin" src="" alt="">
+          <h3 class="runner-name"></h3>
+          <p class="runner-elo"></p>
+          <p class="runner-hint"></p>
+          <div class="guess-buttons">
+            <button id="higher-btn" type="button">Higher</button>
+            <button id="lower-btn" type="button">Lower</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="game-over" class="game-over" hidden>
+        <p class="game-over-title">You died!</p>
+        <p id="game-over-text"></p>
+        <button id="respawn-btn" type="button">Respawn</button>
+      </div>
     </section>
   </main>
 
