@@ -98,6 +98,16 @@ function formatSeedName(type) {
         .join(" ");
 }
 
+function rankTier(elo) {
+    if (elo === null || elo === undefined) return { name: "Unranked", icon: "unranked.png" };
+    if (elo >= 2000) return { name: "Netherite", icon: "netherite.png" };
+    if (elo >= 1500) return { name: "Diamond", icon: "diamond.png" };
+    if (elo >= 1200) return { name: "Emerald", icon: "emerale.png" };
+    if (elo >= 900) return { name: "Gold", icon: "gold.png" };
+    if (elo >= 600) return { name: "Iron", icon: "iron.png" };
+    return { name: "Coal", icon: "coal.png" };
+}
+
 function buildSlides(player, matches) {
     const s = player.statistics.season;
     const played = s.playedMatches.ranked;
@@ -105,8 +115,8 @@ function buildSlides(player, matches) {
     const hours = Math.round(s.playtime.ranked / 3600000);
 
     const list = [
-        { kicker: "Season recap", big: player.nickname, small: true, caption: "Your Ranked season, wrapped", image: `https://crafthead.net/armor/body/${player.uuid}`, alt: `${player.nickname}'s Minecraft skin`, theme: "intro"},
-        { kicker: "You played", big: `${played} matches`, caption: `That's about ${hours} hours of ranked. The grind never stops.`, theme: "hours"},
+        { kicker: "Season recap", big: player.nickname, small: true, caption: "Your Ranked season, wrapped", image: `https://crafthead.net/armor/body/${player.uuid}`, alt: `${player.nickname}'s Minecraft skin`, theme: "intro" },
+        { kicker: "You played", big: `${played} matches`, caption: `That's about ${hours} hours of ranked. The grind never stops.`, theme: "hours" },
         { kicker: "Win rate", big: `${winRate}%`, caption: `${s.wins.ranked} wins, ${s.loses.ranked} losses.`, theme: "WL" },
         { kicker: "Your best run", big: formatTime(s.bestTime.ranked), caption: "Spawn to fountain.", theme: "endportal" },
         { kicker: "Longest win streak", big: s.highestWinStreak.ranked, caption: "Unstoppable, at least for a little bit.", theme: "streak" },
@@ -124,6 +134,17 @@ function buildSlides(player, matches) {
         });
     }
 
+    list.push({
+        kicker: `${player.nickname}'s season`, theme: "summary", body: `https://crafthead.net/armor/body/${player.uuid}`, crafting: ["bucket.webp", "pearl.webp", "rod.webp", "clock.gif"], tier: rankTier(player.eloRate), summary: [
+            ["Peak elo", player.seasonResult?.highest ?? "—"],
+            ["Rank", player.eloRank ? `#${player.eloRank}` : "—"],
+            ["Win rate", `${winRate}%`],
+            ["Best run", s.bestTime.ranked ? formatTime(s.bestTime.ranked) : "—"],
+            ["Win streak", s.highestWinStreak.ranked],
+            ["Best seed", best ? formatSeedName(best.type) : "—"],
+        ],
+    });
+
     return list;
 }
 const form = document.querySelector("#wrapped-form");
@@ -132,11 +153,11 @@ const quickPicks = document.querySelector("#quick-picks");
 const seasonInfo = document.querySelector("#season-info");
 const panelExtra = document.querySelector("#panel-extra");
 
-async function loadQuickPicks(){
+async function loadQuickPicks() {
     try {
         const response = await fetch("https://api.mcsrranked.com/leaderboard");
         const json = await response.json();
-        const {season, users} = json.data;
+        const { season, users } = json.data;
 
         users.slice(0, 3).forEach((runner) => {
             const item = document.createElement("li");
@@ -189,16 +210,51 @@ let current = 0;
 function renderSlide() {
     const slide = slides[current];
     slideBox.className = slide.theme ? `slide slide--${slide.theme}` : "slide";
-    slideBox.innerHTML = `
+
+    if (slide.summary) {
+        const cells = slide.summary
+            .map(([label, value]) => `<div class="summary-cell"><span>${label}</span><strong>${value}</strong></div>`)
+            .join("");
+
+        const inputs = slide.crafting
+            .map((icon) => `<div class="inv-slot"><img src="${icon}" alt=""></div>`)
+            .join("");
+
+        slideBox.innerHTML = `
+    <div class="inv-top">
+        <div class="inv-preview">
+            <img src="${slide.body}" alt="${slide.kicker}" crossorigin="anonymous">
+        </div>
+        <div class="inv-crafting">
+            <p class="inv-label">Crafting</p>
+            <div class="inv-row">
+                <div class="inv-grid">${inputs}</div>
+                <span class="inv-arrow">&rarr;</span>
+                <div class="inv-result-wrap">
+                    <div class="inv-slot inv-result"><img src="${slide.tier.icon}" alt="${slide.tier.name}"></div>
+                    <p class="inv-tier">${slide.tier.name}<br>rank</p>
+                </div>
+            </div>
+        </div>
+    </div>
     <p class="slide-kicker">${slide.kicker}</p>
-    ${slide.image ? `<img class="slide-img" src="${slide.image}" alt="${slide.alt}">` : ""}
-    <p class="slide-big${slide.small ? " slide-big--small" : ""}">${slide.big}</p>
-    <p class="slide-caption">${slide.caption}</p>
-  `;
-    const img = slideBox.querySelector(".slide-img");
-    if (img) {
-        img.addEventListener("error", () => img.remove());
+    <div class="summary-grid">${cells}</div>
+    <p class="summary-site">Split Decision · MCSR Ranked</p>
+`;
+    } else {
+        slideBox.innerHTML = `
+            <p class="slide-kicker">${slide.kicker}</p>
+            ${slide.image ? `<img class="slide-img" src="${slide.image}" alt="${slide.alt}">` : ""}
+            <p class="slide-big${slide.small ? " slide-big--small" : ""}">${slide.big}</p>
+            <p class="slide-caption">${slide.caption}</p>
+        `;
+
+        const img = slideBox.querySelector(".slide-img");
+        if (img) {
+            img.addEventListener("error", () => img.remove());
+        }
     }
+
     slideCount.textContent = `${current + 1} / ${slides.length}`;
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === slides.length - 1;
